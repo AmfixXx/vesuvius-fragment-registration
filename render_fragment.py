@@ -60,7 +60,7 @@ class CT:
             out[window(lo)] = self.block(t)[window(origin)]
         return out
 
-def windows(surface,shape,dims,layers=LAYERS,factor=FACTOR,side=64):
+def windows(surface,shape,dims,layers=LAYERS,factor=FACTOR,side=64,*,replay_negative_z=False):
     """Bound the working set at chart seams without filling gaps."""
     dims=np.asarray(dims)
     def visit(y,x,h,w):
@@ -71,6 +71,10 @@ def windows(surface,shape,dims,layers=LAYERS,factor=FACTOR,side=64):
         extremes=project(p,n,[min(layers),max(layers)],factor)
         lo=np.maximum(0,np.floor(extremes.min((0,1))).astype(int))
         hi=np.minimum(dims,np.floor(extremes.max((0,1))).astype(int)+2)
+        # Diagnostic replay only. Entire UV windows may project below slice zero.
+        # The repair keeps the native support policy and never enables this option.
+        if replay_negative_z and lo[0] == 0:
+            hi[0] = max(2, hi[0])
         if (hi-lo<2).any():return
         if (hi-lo).max()>232 and (h>1 or w>1):
             dh=(h+1)//2;dw=(w+1)//2

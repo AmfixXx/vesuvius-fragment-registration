@@ -6,7 +6,7 @@ On PHerc. Paris 1, fragment 34 (EduceLab-Scrolls), the same frozen detector scor
 
 ![Frozen v8-in on 3,952,640 evaluated pixels. Higher AUC and average precision, lower false positive rates at matched recall, more short paths joined.](comparison.svg)
 
-**Follow-up to the [original results](https://github.com/AmfixXx/vesuvius-fragment-registration/blob/104f1ea0fad5a5ce073efcbadc19ac481aef30eb/RESULTS.md).** The diagnostic replay now matches **234,403,750 of 234,403,750** decoded pixel values across all 35 public layers, including background and edge effects. [Boundary rules, exclusions and the earlier 99.935% result](RESULTS.md#initial-result-at-submission) · [Per-layer checksums](replay.csv). No raster data are included.
+**Follow-up to the [original results](https://github.com/AmfixXx/vesuvius-fragment-registration/blob/104f1ea0fad5a5ce073efcbadc19ac481aef30eb/RESULTS.md).** The diagnostic replay now matches **234,403,750 of 234,403,750** decoded pixel values across all 35 public layers, including background and edge effects. [Boundary rules, exclusions and the earlier 99.935% result](RESULTS.md#initial-result-at-submission) · [Per-layer checksums](replay.csv) · [Run the full diagnostic](#5-reproduce-all-35-layer-checksums-locally). No raster data are included.
 
 Frag3 is a validation segment in the pinned release. Changing its inputs creates a **separate evaluation condition**. Always report the original score alongside it. No change to training data, improvement on closed scrolls or new reading is claimed.
 
@@ -70,6 +70,24 @@ PYTHONPATH=model python evidence.py --pack pack --model-dir model --segment quic
 ```
 
 For PowerShell set `$env:PYTHONPATH = "model"` first, then run the command beginning with `python`. The output contains aggregate metrics for the original followed by alternatives in argument order. Use segment arrays, not full replacement arrays, for this command. The experiment used Torch 2.11.0+cu128, safetensors 0.8.0, huggingface-hub 0.36.0 and scikit-learn 1.10.0. Small numerical differences are possible across GPU builds.
+
+### 5. Reproduce all 35 layer checksums locally
+
+This optional CPU diagnostic deliberately samples the **88 keV** acquisition at the untransferred **54 keV** surface. Keep this experiment separate from both repair routes. It writes only a block list, summary counts and optional hashes. It does not generate a replacement dataset.
+
+Use the same `result.ppm` as in step 2. For this test only, obtain the [88 keV metadata](https://dl.ash2txt.org/fragments/Frag3/PHercParis1Fr34.volpkg/volumes/20230212182547/meta.json), [88 keV level-0 Zarr](https://dl.ash2txt.org/fragments/Frag3/PHercParis1Fr34.volpkg/volumes_zarr/88keV_3.24um_.zarr/0/) and **15.png through 49.png** from the [public layers directory](https://dl.ash2txt.org/community-uploads/jrudolph/rescaled-fragments/train_scrolls/Frag3/layers/). The planning command needs only the PPM, metadata and `level88/.zarray`.
+
+```bash
+python replay_frag3.py --ppm result.ppm --meta meta88.json --zarr level88 --plan plan88
+python replay_frag3.py --ppm result.ppm --meta meta88.json --zarr level88 --tiffs native88 --layers layers --pack pack --csv observed.csv
+```
+
+- The plan lists 3,752 keys in `plan88/chunks.txt`. Preserve the relative paths of available Zarr blocks. For missing keys use [native 88 keV TIFFs](https://dl.ash2txt.org/fragments/Frag3/PHercParis1Fr34.volpkg/volumes/20230212182547/) named `0000.tif` etc. in `native88/`. Key `z/y/x` needs slices 128z through min(128z + 127, 6649). Native slices can also supply every key if only the Zarr metadata is local.
+- For a partial local mirror, `--restored DIR` accepts trusted, uncompressed, C-order little-endian uint16 blocks at `DIR/z/y/x.npy`, shape 128³, with zeros beyond the native volume. The lookup order is Zarr, reblocked native data, then local TIFF. Missing data raises an error. Our full run used 2,434 Zarr blocks and 1,318 blocks reassembled from native TIFF byte ranges. The local TIFF reader was checked separately on three intact pages and the known damaged page. No remote access is built into the script.
+- Page 4119 has a known incomplete TIFF directory. The reader permits the recorded damaged file by SHA-256 only, restricts access to the first 1,024 rows, and counts **all** interpolations touching that slice separately, regardless of source. Use the clean counts for the physical support check.
+- Omit `--pack pack` to skip the original validation subset. The full-grid diagnostic needs no labels, IR, model or GPU. The script compares against [replay.csv](replay.csv) and exits nonzero on any mismatch. The CSV hashes cover decoded uint8 intensities in row-major order.
+
+The expected discrepancies are **238,910 → 14,189 → 0** for the three successive rules described in [RESULTS](RESULTS.md#follow-up-across-the-complete-images). The exact match includes background. The separate clean subset has 147,017,345 samples. No edge convention here is evidence for material beyond the scan.
 
 ## Data attribution and scope
 

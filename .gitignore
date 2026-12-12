@@ -11,3 +11,5 @@
 !/requirements.txt
 !/comparison.svg
 !/replay.csv
+!/replay_frag3.py
+!/test_replay.py
