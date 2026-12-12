@@ -1,0 +1,11 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/RESULTS.md
+!/ct_pair.py
+!/sampling.py
+!/render_fragment.py
+!/test_registration.py
+!/evidence.py
+!/requirements.txt
