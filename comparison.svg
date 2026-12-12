@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660" role="img" aria-labelledby="title desc">
+<title id="title">Frag3 input comparison with frozen v8-in</title>
+<desc id="desc">ROC AUC rises from 0.5573 to 0.7091 and 0.7523. Both repairs reduce false positives at matched recall but join more short paths between labelled components.</desc>
+<rect width="1240" height="660" rx="17" fill="#f4f7f6"/>
+<g fill="#15343b" font-family="Arial, Helvetica, sans-serif">
+<text x="42" y="52" font-size="30" font-weight="700">Frag3  /  Changing the CT input</text>
+<text x="1197" y="51" font-size="19" font-weight="700" fill="#176961" text-anchor="end">FIXED MODEL  ·  3,952,640 PIXELS</text>
+<text x="43" y="88" font-size="21" fill="#405c63">Same weights, patch coordinates and labels across 3,698 overlapping validation windows.</text>
+<g transform="translate(36 116)">
+<rect width="576" height="222" rx="12" fill="#ffffff" stroke="#d1dedc"/>
+<text x="20" y="38" font-size="22" font-weight="700">ROC AUC</text>
+<text x="554" y="37" font-size="17" fill="#48636a" text-anchor="end">Higher is better</text>
+<text x="20" y="81" font-size="19">Original</text>
+<rect x="193" y="65" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="65" width="134.867" height="18" rx="3" fill="#687983"/>
+<text x="554" y="81" font-size="20" font-weight="700" text-anchor="end">0.5573</text>
+<text x="20" y="130" font-size="19">54 keV, same grid</text>
+<rect x="193" y="114" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="114" width="171.602" height="18" rx="3" fill="#4167a6"/>
+<text x="554" y="130" font-size="20" font-weight="700" text-anchor="end">0.7091</text>
+<text x="20" y="179" font-size="19">54 keV, TIFF</text>
+<rect x="193" y="163" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="163" width="182.057" height="18" rx="3" fill="#08756c"/>
+<text x="554" y="179" font-size="20" font-weight="700" text-anchor="end">0.7523</text>
+</g>
+<g transform="translate(628 116)">
+<rect width="576" height="222" rx="12" fill="#ffffff" stroke="#d1dedc"/>
+<text x="20" y="38" font-size="22" font-weight="700">Average precision</text>
+<text x="554" y="37" font-size="17" fill="#48636a" text-anchor="end">Higher is better</text>
+<text x="20" y="81" font-size="19">Original</text>
+<rect x="193" y="65" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="65" width="44.988" height="18" rx="3" fill="#687983"/>
+<text x="554" y="81" font-size="20" font-weight="700" text-anchor="end">0.1859</text>
+<text x="20" y="130" font-size="19">54 keV, same grid</text>
+<rect x="193" y="114" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="114" width="75.649" height="18" rx="3" fill="#4167a6"/>
+<text x="554" y="130" font-size="20" font-weight="700" text-anchor="end">0.3126</text>
+<text x="20" y="179" font-size="19">54 keV, TIFF</text>
+<rect x="193" y="163" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="163" width="96.437" height="18" rx="3" fill="#08756c"/>
+<text x="554" y="179" font-size="20" font-weight="700" text-anchor="end">0.3985</text>
+</g>
+<g transform="translate(36 355)">
+<rect width="576" height="222" rx="12" fill="#ffffff" stroke="#d1dedc"/>
+<text x="20" y="38" font-size="22" font-weight="700">False positives at 80% recall</text>
+<text x="554" y="37" font-size="17" fill="#48636a" text-anchor="end">Lower is better</text>
+<text x="20" y="81" font-size="19">Original</text>
+<rect x="193" y="65" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="65" width="194.036" height="18" rx="3" fill="#687983"/>
+<text x="554" y="81" font-size="20" font-weight="700" text-anchor="end">80.18%</text>
+<text x="20" y="130" font-size="19">54 keV, same grid</text>
+<rect x="193" y="114" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="114" width="134.479" height="18" rx="3" fill="#4167a6"/>
+<text x="554" y="130" font-size="20" font-weight="700" text-anchor="end">55.57%</text>
+<text x="20" y="179" font-size="19">54 keV, TIFF</text>
+<rect x="193" y="163" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="163" width="115.047" height="18" rx="3" fill="#08756c"/>
+<text x="554" y="179" font-size="20" font-weight="700" text-anchor="end">47.54%</text>
+</g>
+<g transform="translate(628 355)">
+<rect width="576" height="222" rx="12" fill="#ffffff" stroke="#d1dedc"/>
+<text x="20" y="38" font-size="22" font-weight="700">Short paths joined</text>
+<text x="554" y="37" font-size="17" fill="#9f482a" text-anchor="end">Lower is better</text>
+<text x="20" y="81" font-size="19">Original</text>
+<rect x="193" y="65" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="65" width="85.011" height="18" rx="3" fill="#687983"/>
+<text x="554" y="81" font-size="20" font-weight="700" text-anchor="end">437/1244</text>
+<text x="20" y="130" font-size="19">54 keV, same grid</text>
+<rect x="193" y="114" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="114" width="131.116" height="18" rx="3" fill="#4167a6"/>
+<text x="554" y="130" font-size="20" font-weight="700" text-anchor="end">674/1244</text>
+<text x="20" y="179" font-size="19">54 keV, TIFF</text>
+<rect x="193" y="163" width="242" height="18" rx="3" fill="#edf2f2"/>
+<rect x="193" y="163" width="113.997" height="18" rx="3" fill="#08756c"/>
+<text x="554" y="179" font-size="20" font-weight="700" text-anchor="end">586/1244</text>
+</g>
+<text x="42" y="624" font-size="18" fill="#405c63">Bars span 0–1 or 0–100%. The 1,244 paths connect different labelled components. Their counts do not measure letters.</text>
+</g>
+</svg>

@@ -2,7 +2,11 @@
 
 This tool rebuilds CT inputs for the **Frag3 validation segment** of the public v8-in patch pack. It keeps every window, label, mask and split in place. The practical fix uses the CT scan that belongs to the published surface. It also checks CT correspondence on disjoint sites before and after a global translation.
 
-On PHerc. Paris 1, fragment 34 (EduceLab-Scrolls), the same frozen detector scored **0.5573 → 0.7523 ROC AUC** and **0.1859 → 0.3985 average precision** with the 65-plane TIFF route. One short-path test got worse. [Measurements, provenance, independent controls and limitations](RESULTS.md).
+On PHerc. Paris 1, fragment 34 (EduceLab-Scrolls), the same frozen detector scored **0.5573 → 0.7523 ROC AUC** and **0.1859 → 0.3985 average precision** with the 65-plane TIFF route. Changing the scan under the integer sampling convention alone gave **0.7091 ROC AUC**. Both repairs increased the number of short paths joining separate labelled components. [Measurements, provenance, independent controls and limitations](RESULTS.md).
+
+![Frozen v8-in on 3,952,640 evaluated pixels. Higher AUC and average precision, lower false positive rates at matched recall, more short paths joined.](comparison.svg)
+
+**Follow-up to the [original results](https://github.com/AmfixXx/vesuvius-fragment-registration/blob/104f1ea0fad5a5ce073efcbadc19ac481aef30eb/RESULTS.md).** The diagnostic replay now matches **234,403,750 of 234,403,750** decoded pixel values across all 35 public layers, including background and edge effects. [Boundary rules, exclusions and the earlier 99.935% result](RESULTS.md#initial-result-at-submission) · [Per-layer checksums](replay.csv). No raster data are included.
 
 Frag3 is a validation segment in the pinned release. Changing its inputs creates a **separate evaluation condition**. Always report the original score alongside it. No change to training data, improvement on closed scrolls or new reading is claimed.
 
@@ -71,4 +75,4 @@ For PowerShell set `$env:PYTHONPATH = "model"` first, then run the command begin
 
 Data used to test this software came from **EduceLab-Scrolls**, copyright EduceLab/The University of Kentucky. See Parsons, S., Parker, C. S., Chapman, C., Hayashida, M., & Seales, W. B. (2023), [EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT](https://doi.org/10.48550/arXiv.2304.02084). Thanks to the Vesuvius Challenge community, the rescaled fragment contributors and Youssef M. Nader for the published resources.
 
-The [MIT license](LICENSE) covers this project's code and documentation. No scans, labels, images, predictions, weights or transcriptions are distributed. Respect the separate [Vesuvius Challenge data terms](https://dl.ash2txt.org/LICENSE.txt) and upstream licenses, including CC BY-NC 4.0 for the patch pack. Do not redistribute rebuilt arrays. This independent project was developed with AI assistance.
+The [MIT license](LICENSE) covers this project's code and documentation. No scans, labels, papyrus images, predictions, weights or transcriptions are distributed. Respect the separate [Vesuvius Challenge data terms](https://dl.ash2txt.org/LICENSE.txt) and upstream licenses, including CC BY-NC 4.0 for the patch pack. Do not redistribute rebuilt arrays. This independent project was developed with AI assistance.
