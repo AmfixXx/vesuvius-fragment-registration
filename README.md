@@ -10,6 +10,18 @@ On PHerc. Paris 1, fragment 34 (EduceLab-Scrolls), the same frozen detector scor
 
 Frag3 is a validation segment in the pinned release. Changing its inputs creates a **separate evaluation condition**. Always report the original score alongside it. No change to training data, improvement on closed scrolls or new reading is claimed.
 
+## Check the provenance in about 33 MB
+
+After [installing the dependencies](#get-started), one command checks a small example directly against the public sources. No GPU, local scan mirror or model is required. Review the [EduceLab data terms](https://dl.ash2txt.org/LICENSE.txt) and the [validation pack license](https://huggingface.co/datasets/YoussefMoNader/ink-8um-v8-patchpack) before running it.
+
+```bash
+python quickcheck.py --fetch
+```
+
+This optional verification command reads **32,797,417 bytes** in 15 HTTPS requests, excluding redirects and headers. All responses are checked against pinned SHA-256 values in memory. It reads only two short ranges each from a 1.92 GB PPM and a 4.25 GB NumPy file. It also checks acquisition metadata, Zarr headers, one block from each scan, the validation layout and three PNG layers. It does not save images or upload local files. If a server ignores byte ranges or the source changes, the check stops. Without `--fetch`, it prints help.
+
+Expected results on patch 33,613 (zero-based) include **0 / 13,824** differences between the 88 keV replay and the validation pack, **13,485 / 13,824** for the 54 keV countercheck and **6,223 / 13,823** for rounded 88 keV depth. The 54 keV input should differ from the original pack because the purpose of that route is to correct the scan selection. [Sampling rule and denominators](RESULTS.md#small-online-cross-check). Use the [full replay](#5-reproduce-all-35-layer-checksums-locally) for the complete images.
+
 ## Get started
 
 Use Python 3.12 with a fresh environment. The repair runs on CPU and has no network client.

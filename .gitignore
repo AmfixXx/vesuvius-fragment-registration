@@ -13,3 +13,5 @@
 !/replay.csv
 !/replay_frag3.py
 !/test_replay.py
+!/quickcheck.py
+!/test_quickcheck.py

@@ -31,6 +31,21 @@ In a paired spatial bootstrap over 52 occupied 320-pixel blocks, 599 resamples, 
 - Public PNG layers 20–43 and the pinned Frag3 patch array agreed exactly after clipping to 200 at all **94,863,360 unique scalar positions**, including all 363,528,192 repeated patch values. Before clipping there were 263,117 differences. The binary mask and labels agreed at threshold >127. The layer comparison also matched all covered intensity samples in the Frag1 training and Frag4 validation controls after clipping.
 - A numerical replay of the [July integer UVW convention](https://github.com/jrudolph/vesuvius-gui/blob/a24924b6dfa3b0d3c330e94b56555eed5c8bc7a5/src/volume/ppmvolume.rs#L73-L99) reproduced 869,283/869,283 supported PNG samples on the 28 identification fields using 88 keV without transferring the PPM. Apply truncation toward zero separately in U, V and signed depth, retain the high byte before trilinear interpolation, then truncate the result. Rounding depth instead gave 53.69% agreement. The [later code](https://github.com/jrudolph/vesuvius-gui/commit/ba75f2ce43365207c0d0f922368989a12143b924) enabled bilinear UV sampling.
 
+### Small online cross-check
+
+The [one-command check](README.md#check-the-provenance-in-about-33-mb) uses the first validation patch in array order whose central 24 × 24 sites fit inside one shared 128³ block address across all 24 integer depths, with nonzero PPM positions, support in both grids and Z below 4,096. This geometric selection was made after the full replay, without using intensity, ink labels or model predictions. It is a reproducibility sample of the known problem.
+
+Patch 33,613, with XY bounds [1600, 1664) × [1056, 1120), meets this rule. Its central sites use Zarr key `31/5/37` (ZYX). PNG layers 20, 32 and 43 match the entire 64 × 64 patch at those depths after clipping to 200, with **0 differences in 12,288 values**. The following comparisons use the central square only. The same untransferred PPM is applied to each scan.
+
+| Acquisition and depth conversion | Differences against the capped 24-layer validation array | Differences against the three uncapped PNG layers |
+| --- | ---: | ---: |
+| 88 keV, truncate toward zero | 0 / 13,824 | 0 / 1,728 |
+| 88 keV, nearest integer | 6,223 / 13,823 | 508 / 1,727 |
+| 54 keV, truncate toward zero | 13,485 / 13,824 | 1,682 / 1,728 |
+| 54 keV, nearest integer | 13,469 / 13,823 | 1,683 / 1,727 |
+
+One position at layer 43 in the rounding control requires a voxel from the neighboring block. It is excluded from the rounded results for both energies. The integer-truncation test has complete support. These numbers measure reproduction of the distributed inputs, not ink detection performance.
+
 ### Initial result at submission
 
 In the first extended replay **94,755,225 of 94,817,078** supported values under the validation windows agreed with the raw PNGs (99.935%). The denominator excludes 2,827 unsupported samples and 43,455 samples whose interpolation touched the incomplete native 88 keV TIFF at Z = 4119. There were 61,853 differences before clipping. This initial replay used the native volume bounds.
